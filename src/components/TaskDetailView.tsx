@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { generateValidId } from '../data/seedTasks';
 import { TASK_CONSTRAINTS, type Subtask, type TaskItem } from '../types';
+import { Footer } from './Footer';
 
 interface TaskDetailViewProps {
   task: TaskItem;
@@ -420,6 +421,7 @@ export function TaskDetailView({ task, onBack, onSave, onDelete }: TaskDetailVie
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

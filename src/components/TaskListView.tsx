@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
 import { formatHeaderDate } from '../data/seedTasks';
 import { TASK_CONSTRAINTS, type TaskFilter, type TaskItem } from '../types';
+import { Footer } from './Footer';
 
 interface TaskListViewProps {
   tasks: TaskItem[];
@@ -348,6 +349,7 @@ export function TaskListView({
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 }
