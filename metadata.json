@@ -1,0 +1,6 @@
+{
+  "name": "Nocturne",
+  "description": "A focused monochrome daily task planner and detail editor for managing today's checklist, notes, reminders, and subtasks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

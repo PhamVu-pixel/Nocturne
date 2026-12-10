@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Detail &amp; Editor — Nocturne</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b21d1244e8977498===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#1B1B1B',
+        'primary-container': '#D4D4D4',
+        'on-primary-container': '#000000',
+        'secondary': '#C6C6C6',
+        'on-secondary': '#1B1B1B',
+        'secondary-container': '#474747',
+        'on-secondary-container': '#E2E2E2',
+        'tertiary': '#E2E2E2',
+        'on-tertiary': '#1B1B1B',
+        'tertiary-container': '#919191',
+        'on-tertiary-container': '#000000',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#131313',
+        'on-background': '#E2E2E2',
+        'surface': '#131313',
+        'surface-dim': '#131313',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0E0E0E',
+        'surface-container-low': '#1B1B1B',
+        'surface-container': '#1F1F1F',
+        'surface-container-high': '#2A2A2A',
+        'surface-container-highest': '#353535',
+        'on-surface': '#E2E2E2',
+        'surface-variant': '#474747',
+        'on-surface-variant': '#C6C6C6',
+        'outline': '#919191',
+        'outline-variant': '#474747',
+        'inverse-surface': '#E2E2E2',
+        'inverse-on-surface': '#303030',
+        'inverse-primary': '#5E5E5E',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Fragment+Mono:wght@400&amp;family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen bg-surface flex flex-col">
+    <!-- Contextual Task Flow Header -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../main-task-list/MainTaskList.html" class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded py-gutter-xs transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Today</span>
+        </a>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-outline tabular-nums">Added 09:15</span>
+      </div>
+    </header>
+
+    <!-- Main Editor Workspace -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <form id="task-editor-form" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Status & Completion Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <!-- COMPONENT: checkbox-standard -->
+          <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+            <input id="editor-completed" type="checkbox" name="completed" class="h-5 w-5 rounded-sm border border-outline bg-surface-container-lowest text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface checked:bg-primary checked:border-primary transition-colors duration-state-change ease-state-change">
+            <span id="status-label" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Mark as completed</span>
+          </label>
+
+          <span id="status-pill" data-design-text-token="label-md" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-md">Active</span>
+        </div>
+
+        <!-- Task Title Field -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Task title</span>
+          <input id="editor-title" type="text" value="Review architecture PR #214" placeholder="What needs to be done?" class="w-full bg-surface-container-lowest text-primary placeholder:text-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-headline text-title-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- Notes Field -->
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Notes</span>
+          <textarea id="editor-notes" rows="4" placeholder="Add context, links, or details..." class="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change resize-y">Check database migration scripts and verify API rate-limit tests before the afternoon release window.</textarea>
+        </label>
+
+        <!-- Reminder & Schedule Chips -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Reminder</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- COMPONENT: chip-input -->
+            <span id="reminder-chip" data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary border border-outline-variant font-mono text-mono-md tabular-nums">
+              <span data-design-text-token="mono-md">Today, 14:00</span>
+              <button id="remove-reminder-btn" type="button" aria-label="Remove reminder Today, 14:00" class="inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+              </button>
+            </span>
+
+            <!-- COMPONENT: chip-with-icon -->
+            <button id="set-time-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-md">Change time</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subtasks Checklist -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <!-- COMPONENT: checkbox-group -->
+          <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-gutter-sm" id="subtask-list">
+            <legend data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mb-gutter-xs">Subtasks</legend>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="subtasks" value="diff" checked class="subtask-cb h-4 w-4 rounded-sm border border-outline bg-surface-container-lowest text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface checked:bg-primary checked:border-primary">
+              <span data-design-text-token="body-md" class="subtask-text font-body text-body-md text-outline line-through">Read migration diff</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="subtasks" value="suite" class="subtask-cb h-4 w-4 rounded-sm border border-outline bg-surface-container-lowest text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface checked:bg-primary checked:border-primary">
+              <span data-design-text-token="body-md" class="subtask-text font-body text-body-md text-on-surface">Run local integration suite</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="subtasks" value="approve" class="subtask-cb h-4 w-4 rounded-sm border border-outline bg-surface-container-lowest text-primary focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface checked:bg-primary checked:border-primary">
+              <span data-design-text-token="body-md" class="subtask-text font-body text-body-md text-on-surface">Leave approval comment</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- Action Footer -->
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <!-- COMPONENT: button-destructive -->
+          <button id="delete-task-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center bg-error-container text-on-error-container px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Delete task</span>
+          </button>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <a href="../main-task-list/MainTaskList.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container-high text-primary border border-outline-variant px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-surface-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="save-task-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Save changes</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Save Confirmation Banner (shown on save) -->
+      <div id="save-feedback" class="hidden border border-outline-variant bg-surface-container rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-primary">Changes saved to Today.</span>
+        <a href="../main-task-list/MainTaskList.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary underline">Return to list</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const completedCb = document.getElementById('editor-completed');
+      const statusLabel = document.getElementById('status-label');
+      const statusPill = document.getElementById('status-pill');
+      const subtaskList = document.getElementById('subtask-list');
+      const reminderChip = document.getElementById('reminder-chip');
+      const removeReminderBtn = document.getElementById('remove-reminder-btn');
+      const form = document.getElementById('task-editor-form');
+      const saveFeedback = document.getElementById('save-feedback');
+
+      completedCb.addEventListener('change', function () {
+        const done = completedCb.checked;
+        statusLabel.textContent = done ? 'Completed' : 'Mark as completed';
+        statusPill.textContent = done ? 'Completed' : 'Active';
+        statusPill.classList.toggle('bg-primary', done);
+        statusPill.classList.toggle('text-on-primary', done);
+        statusPill.classList.toggle('bg-surface-container-high', !done);
+        statusPill.classList.toggle('text-primary', !done);
+      });
+
+      subtaskList.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('subtask-cb')) return;
+        const text = e.target.parentElement.querySelector('.subtask-text');
+        if (e.target.checked) {
+          text.classList.remove('text-on-surface');
+          text.classList.add('text-outline', 'line-through');
+        } else {
+          text.classList.remove('text-outline', 'line-through');
+          text.classList.add('text-on-surface');
+        }
+      });
+
+      removeReminderBtn.addEventListener('click', function () {
+        reminderChip.classList.add('hidden');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveFeedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
