@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import type { User } from 'firebase/auth';
 import { TaskListView } from './TaskListView';
 import type { TaskItem } from '../types';
 
@@ -77,5 +78,57 @@ describe('TaskListView', () => {
       expect(props.onAddTask).toHaveBeenCalledWith('Deploy app');
     });
     expect(input).toHaveValue('');
+  });
+
+  it('shows appropriate empty state messages for empty, active, and completed filters', () => {
+    renderTaskListView({ tasks: [] });
+    expect(screen.getByText('Nothing left for today. Add a task above.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Load sample tasks' })).not.toBeInTheDocument();
+
+    renderTaskListView({
+      tasks: [{ ...sampleTasks[1] }],
+    });
+    const activeButtons = screen.getAllByRole('button', { name: 'Active' });
+    fireEvent.click(activeButtons[activeButtons.length - 1]);
+    expect(screen.getByText('All tasks for today are completed.')).toBeInTheDocument();
+
+    renderTaskListView({
+      tasks: [{ ...sampleTasks[0] }],
+    });
+    const completedButtons = screen.getAllByRole('button', { name: 'Completed' });
+    fireEvent.click(completedButtons[completedButtons.length - 1]);
+    expect(screen.getByText('No completed tasks yet.')).toBeInTheDocument();
+  });
+
+  it('shows Load sample tasks button for signed-in users with empty task list', () => {
+    const mockUser = { uid: 'u1', displayName: 'Vu Pham', email: 'vu@example.com' } as User;
+    const { props } = renderTaskListView({ tasks: [], user: mockUser });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Load sample tasks' }));
+    expect(props.onLoadSampleTasks).toHaveBeenCalledTimes(1);
+  });
+
+  it('displays loading skeleton when loading is true', () => {
+    renderTaskListView({ loading: true });
+    expect(screen.getByLabelText('Loading tasks')).toBeInTheDocument();
+  });
+
+  it('handles auth controls, auth notice dismissal, and clear completed', () => {
+    const { props } = renderTaskListView({ authNotice: 'Sign-in failed' });
+
+    expect(screen.getByText('Sign-in failed')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(props.onDismissNotice).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in to sync' }));
+    expect(props.onSignIn).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear completed' }));
+    expect(props.onClearCompleted).toHaveBeenCalledTimes(1);
+  });
+
+  it('disables Clear completed when there are no completed tasks', () => {
+    renderTaskListView({ tasks: [sampleTasks[0]] });
+    expect(screen.getByRole('button', { name: 'Clear completed' })).toBeDisabled();
   });
 });
