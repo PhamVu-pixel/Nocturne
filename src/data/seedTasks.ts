@@ -95,7 +95,15 @@ export function generateValidId(prefix = 'task'): string {
 
 export function formatHeaderDate(date = new Date()): string {
   return date.toLocaleDateString('en-US', {
-    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+export function formatTitleDate(date = new Date()): string {
+  return date.toLocaleDateString('en-US', {
+    weekday: 'long',
     month: 'short',
     day: 'numeric',
   });

@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
-import { formatHeaderDate } from '../data/seedTasks';
+import { formatHeaderDate, formatTitleDate } from '../data/seedTasks';
 import { TASK_CONSTRAINTS, type TaskFilter, type TaskItem } from '../types';
 import { Footer } from './Footer';
 
@@ -40,6 +40,7 @@ export function TaskListView({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const headerDate = useMemo(() => formatHeaderDate(new Date()), []);
+  const titleDate = useMemo(() => formatTitleDate(new Date()), []);
 
   const totalCount = tasks.length;
   const completedCount = useMemo(
@@ -143,7 +144,7 @@ export function TaskListView({
         <section className="flex flex-col gap-gutter-sm">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <h1 className="font-display text-display-md-mobile md:text-display-md text-primary">
-              Today
+              {titleDate}
             </h1>
             <span
               id="task-counter"

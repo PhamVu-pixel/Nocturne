@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { TaskDetailView } from './components/TaskDetailView';
 import { TaskListView } from './components/TaskListView';
+import { formatTitleDate } from './data/seedTasks';
 import { useTasks } from './hooks/useTasks';
 
 function NocturneApp() {
@@ -29,7 +30,9 @@ function NocturneApp() {
     : null;
 
   useEffect(() => {
-    document.title = selectedTask ? 'Task Detail & Editor — Nocturne' : 'Today — Nocturne';
+    document.title = selectedTask
+      ? 'Task Detail & Editor — Nocturne'
+      : `${formatTitleDate(new Date())} — Nocturne`;
   }, [selectedTask]);
 
   if (selectedTask) {
