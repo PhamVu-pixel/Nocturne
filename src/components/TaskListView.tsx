@@ -84,7 +84,7 @@ export function TaskListView({
           </button>
 
           <div className="flex items-center gap-gutter-md shrink-0">
-            <span className="font-mono text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+            <span className="font-date text-mono-md text-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
               {headerDate}
             </span>
 
@@ -137,7 +137,7 @@ export function TaskListView({
         {/* Page Title & Progress */}
         <section className="flex flex-col gap-gutter-sm">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <h1 className="font-display text-display-md-mobile md:text-display-md text-primary">
+            <h1 className="font-date text-display-md-mobile md:text-display-md text-primary">
               {titleDate}
             </h1>
             <span
