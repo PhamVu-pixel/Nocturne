@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { User } from 'firebase/auth';
+import { formatHeaderDate, formatTitleDate } from '../data/seedTasks';
 import { TaskListView } from './TaskListView';
 import type { TaskItem } from '../types';
 
@@ -130,5 +131,14 @@ describe('TaskListView', () => {
   it('disables Clear completed when there are no completed tasks', () => {
     renderTaskListView({ tasks: [sampleTasks[0]] });
     expect(screen.getByRole('button', { name: 'Clear completed' })).toBeDisabled();
+  });
+
+  it('renders header and title dates with the Times New Roman date font utility', () => {
+    renderTaskListView();
+    const headerDate = formatHeaderDate(new Date());
+    const titleDate = formatTitleDate(new Date());
+
+    expect(screen.getByText(headerDate)).toHaveClass('font-date');
+    expect(screen.getByRole('heading', { name: titleDate })).toHaveClass('font-date');
   });
 });
