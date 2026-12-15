@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
 import { formatHeaderDate, formatTitleDate } from '../data/seedTasks';
+import { countRemaining, filterTasks } from '../lib/todo.js';
 import { TASK_CONSTRAINTS, type TaskFilter, type TaskItem } from '../types';
 import { Footer } from './Footer';
 
@@ -43,18 +44,11 @@ export function TaskListView({
   const titleDate = useMemo(() => formatTitleDate(new Date()), []);
 
   const totalCount = tasks.length;
-  const completedCount = useMemo(
-    () => tasks.filter((t) => t.completed).length,
-    [tasks]
-  );
-  const remainingCount = totalCount - completedCount;
+  const remainingCount = useMemo(() => countRemaining(tasks), [tasks]);
+  const completedCount = totalCount - remainingCount;
   const progressPct = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
 
-  const visibleTasks = useMemo(() => {
-    if (filter === 'active') return tasks.filter((t) => !t.completed);
-    if (filter === 'completed') return tasks.filter((t) => t.completed);
-    return tasks;
-  }, [tasks, filter]);
+  const visibleTasks = useMemo(() => filterTasks(tasks, filter), [tasks, filter]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -175,8 +169,10 @@ export function TaskListView({
           onSubmit={handleSubmit}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm"
         >
-          <label className="flex-1 relative flex items-center">
-            <span className="sr-only font-label text-label-md">New task</span>
+          <div className="flex-1 relative flex items-center">
+            <label htmlFor="new-task-input" className="sr-only font-label text-label-md">
+              New task
+            </label>
             <span
               aria-hidden="true"
               className="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none"
@@ -186,13 +182,14 @@ export function TaskListView({
             <input
               id="new-task-input"
               type="text"
+              aria-label="New task"
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}
-              maxLength={TASK_CONSTRAINTS.TITLE_MAX_LENGTH}
+              maxLength={100}
               placeholder="Add a task for today..."
               className="w-full bg-surface-container-low text-primary placeholder:text-outline border border-outline-variant rounded pl-10 pr-gutter-md py-gutter-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change"
             />
-          </label>
+          </div>
 
           <button
             type="submit"
