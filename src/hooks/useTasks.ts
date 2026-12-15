@@ -26,6 +26,12 @@ import {
   formatCurrentTimeLabel,
   generateValidId,
 } from '../data/seedTasks';
+import {
+  createTask as createPureTask,
+  filterTasks as filterPureTasks,
+  removeTask as removePureTask,
+  toggleTask as togglePureTask,
+} from '../lib/todo.js';
 import { sanitizeTaskPayload, type TaskItem } from '../types';
 
 const LOCAL_STORAGE_KEY = 'nocturne_tasks_v1';
@@ -198,17 +204,7 @@ export function useTasks(): UseTasksResult {
       const sortOrder = Date.now();
 
       if (!user) {
-        const nextTask: TaskItem = {
-          id: newId,
-          ownerId: 'local',
-          title: sanitized.title,
-          notes: '',
-          completed: false,
-          reminderTime: '',
-          addedAtLabel,
-          subtasks: [],
-          sortOrder,
-        };
+        const nextTask = createPureTask(sanitized.title) as TaskItem;
         setTasks((prev) => {
           const updated = [nextTask, ...prev];
           writeLocalTasks(updated);
@@ -250,9 +246,7 @@ export function useTasks(): UseTasksResult {
 
       if (!user) {
         setTasks((prev) => {
-          const updated = prev.map((t) =>
-            t.id === taskId ? { ...t, completed: nextCompleted } : t
-          );
+          const updated = togglePureTask(prev, taskId);
           writeLocalTasks(updated);
           return updated;
         });
@@ -329,7 +323,7 @@ export function useTasks(): UseTasksResult {
     async (taskId: string) => {
       if (!user) {
         setTasks((prev) => {
-          const updated = prev.filter((t) => t.id !== taskId);
+          const updated = removePureTask(prev, taskId);
           writeLocalTasks(updated);
           return updated;
         });
@@ -356,7 +350,7 @@ export function useTasks(): UseTasksResult {
 
     if (!user) {
       setTasks((prev) => {
-        const updated = prev.filter((t) => !t.completed);
+        const updated = filterPureTasks(prev, 'active');
         writeLocalTasks(updated);
         return updated;
       });
